@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Jost", system-ui, sans-serif;
+  --color-ivory: #f7f2e9;
+  --color-cream: #efe7d8;
+  --color-sand: #e2d5bd;
+  --color-brass: #a98450;
+  --color-brass-dark: #856438;
+  --color-ink: #1d2420;
+  --color-forest: #26362e;
+  --color-forest-deep: #18221c;
+  --color-walnut: #5a3d2b;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--color-ivory);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+::selection {
+  background: var(--color-brass);
+  color: white;
+}
+
+/* classic arch frame */
+.arch {
+  border-radius: 999px 999px 0 0;
+}
+
+/* thin ornamental rule with diamond */
+.orn {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--color-brass);
+}
+.orn::before,
+.orn::after {
+  content: "";
+  height: 1px;
+  width: 2.5rem;
+  background: currentColor;
+  opacity: 0.6;
+}
+.orn i {
+  width: 6px;
+  height: 6px;
+  transform: rotate(45deg);
+  background: currentColor;
+}
+
+/* paneling-like subtle background */
+.panel-bg {
+  background-image:
+    linear-gradient(var(--color-sand) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-sand) 1px, transparent 1px);
+  background-size: 120px 120px;
+  background-position: -1px -1px;
+  opacity: 0.35;
+}
+
+/* reveal on scroll */
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.reveal.in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+.img-zoom img {
+  transition: transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.img-zoom:hover img {
+  transform: scale(1.05);
+}
